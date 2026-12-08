@@ -1,0 +1,39 @@
+{
+  "name": "san-joaquin-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API REST del Sistema Municipal de Gestión y Trazabilidad de Beneficios — San Joaquín",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch --env-file-if-exists=.env src/index.js",
+    "migrate": "node --env-file-if-exists=.env scripts/migrate.js",
+    "crear-admin": "node --env-file-if-exists=.env scripts/crear-superadmin.js",
+    "test": "vitest run",
+    "smoke": "node scripts/smoke-test.js",
+    "load-test": "node scripts/load-test.js",
+    "dev:local": "node scripts/dev-local.js",
+    "seed": "node --env-file-if-exists=.env scripts/seed.js",
+    "generar-datos": "node scripts/generar-datos-prueba.js",
+    "verificar-bd": "node scripts/verificar-script-bd.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.1.0",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.16.3",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.2",
+    "autocannon": "^8.0.0",
+    "supertest": "^7.1.4",
+    "vitest": "^4.0.8"
+  }
+}

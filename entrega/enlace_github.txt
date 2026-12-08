@@ -1,0 +1,8 @@
+Repositorio GitHub del proyecto:
+[pegar aquí la URL del repositorio, por ejemplo https://github.com/usuario/san-joaquin-app]
+
+Aplicación desplegada (Vercel):
+[pegar aquí la URL de Vercel]
+
+API desplegada (Render):
+[pegar aquí la URL de Render]/api/health

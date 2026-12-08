@@ -1,0 +1,83 @@
+[
+  {
+    "archivo": "01-login-bloqueo.png",
+    "fuente": "server/src/routes/auth.js",
+    "lineas": [
+      27,
+      98
+    ],
+    "titulo": "Login: rate-limit, cierre de autoregistro y bloqueo de cuenta tras 5 intentos"
+  },
+  {
+    "archivo": "02-middleware-jwt-rbac.png",
+    "fuente": "server/src/middleware/auth.js",
+    "lineas": [
+      32,
+      89
+    ],
+    "titulo": "Middleware: firma/verificación JWT, revocación y control de permisos (RBAC)"
+  },
+  {
+    "archivo": "03-rut-modulo11.png",
+    "fuente": "server/src/lib/rut.js",
+    "lineas": [
+      1,
+      46
+    ],
+    "titulo": "Validación de RUT chileno (algoritmo Módulo 11) e IPE"
+  },
+  {
+    "archivo": "04-validacion-entrada.png",
+    "fuente": "server/src/routes/beneficiarios.js",
+    "lineas": [
+      92,
+      137
+    ],
+    "titulo": "Validación de entrada (zod) e identificación dual RUT / IPE"
+  },
+  {
+    "archivo": "05-duplicidad-social.png",
+    "fuente": "server/src/routes/beneficiarios.js",
+    "lineas": [
+      145,
+      213
+    ],
+    "titulo": "Regla de negocio: duplicidad social comunal (OBSERVADO con justificación)"
+  },
+  {
+    "archivo": "06-entrega-cedula.png",
+    "fuente": "server/src/routes/beneficiarios.js",
+    "lineas": [
+      227,
+      275
+    ],
+    "titulo": "Regla de negocio: entrega validada por cédula del tutor (QR / manual / subsidiaria)"
+  },
+  {
+    "archivo": "07-alcance-territorial.png",
+    "fuente": "server/src/routes/beneficiarios.js",
+    "lineas": [
+      26,
+      43
+    ],
+    "titulo": "Alcance territorial: una JJVV sólo accede a su propia nómina"
+  },
+  {
+    "archivo": "08-conexion-bd.png",
+    "fuente": "server/src/db.js",
+    "lineas": [
+      1,
+      40
+    ],
+    "titulo": "Conexión API ↔ PostgreSQL (Supabase): pool TLS y transacciones"
+  },
+  {
+    "archivo": "09-bitacora-inmutable.png",
+    "fuente": "server/db/schema.sql",
+    "lineas": [
+      284,
+      342
+    ],
+    "titulo": "Base de datos: bitácora con cadena de hash, triggers de inmutabilidad y RLS"
+  }
+]
