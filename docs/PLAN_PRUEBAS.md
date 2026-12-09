@@ -22,7 +22,7 @@
 | Casos de seguridad aprobados | 100 % |
 | Cobertura de los requerimientos de los módulos 1 a 5 | 100 % de los casos funcionales aprobados |
 
-> Medición local de referencia (PGlite, 10 conexiones, 5 s): dashboard p90 = 58 ms y listado p90 = 73 ms, sin errores. **Para el informe hay que medir contra Render y Supabase**, porque la latencia de red y el plan gratuito cambian los valores.
+> Medición local de referencia (PGlite, 10 conexiones, 5 s): dashboard p90 = 58 ms y listado p90 = 73 ms, sin errores. **Para el informe hay que medir contra la URL pública de Vercel con Supabase**, porque la latencia de red y el plan gratuito cambian los valores.
 
 ## Matriz de casos (completar "Obtenido", "Estado" y "Evidencia" al ejecutar)
 

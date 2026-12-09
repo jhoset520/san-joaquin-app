@@ -1,7 +1,7 @@
 // Prueba de carga/rendimiento (CE 3.1.5) con autocannon.
 //
 // Uso:
-//   BASE_URL=https://<api>.onrender.com TOKEN=<jwt de supervisor> npm run load-test
+//   BASE_URL=https://san-joaquin-app.vercel.app TOKEN=<jwt de supervisor> npm run load-test
 // Variables opcionales: CONEXIONES (def. 20), DURACION (seg, def. 20)
 //
 // Valores esperados de diseño (para el contraste del Capítulo 5):

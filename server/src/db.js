@@ -6,13 +6,13 @@ pg.types.setTypeParser(1082, (v) => v);
 pg.types.setTypeParser(20, (v) => Number.parseInt(v, 10));
 pg.types.setTypeParser(1700, (v) => Number.parseFloat(v));
 
-export function crearDb(databaseUrl) {
+export function crearDb(databaseUrl, { max = 10 } = {}) {
   if (!databaseUrl) throw new Error('DATABASE_URL es obligatorio');
   const local = /localhost|127\.0\.0\.1/.test(databaseUrl);
   const pool = new pg.Pool({
     connectionString: databaseUrl,
     ssl: local ? false : { rejectUnauthorized: false },
-    max: 10,
+    max,
     idleTimeoutMillis: 30_000,
     connectionTimeoutMillis: 10_000,
   });

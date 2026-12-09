@@ -1,0 +1,52 @@
+
+▶ Health check: 20 conexiones durante 20s
+┌───────────────────┬────────────────────────────┐
+│ (index)           │ Values                     │
+├───────────────────┼────────────────────────────┤
+│ escenario         │ 'Health check'             │
+│ solicitudes       │ 947                        │
+│ rps_promedio      │ 47.35                      │
+│ latencia_p50_ms   │ 359                        │
+│ latencia_p90_ms   │ 552                        │
+│ latencia_p99_ms   │ 2020                       │
+│ latencia_max_ms   │ 2175                       │
+│ tasa_error        │ 0                          │
+│ cumple_p90_800ms  │ true                       │
+│ cumple_error_1pct │ true                       │
+│ fecha             │ '2026-12-08T21:52:18.609Z' │
+└───────────────────┴────────────────────────────┘
+
+▶ Dashboard resumen (7 territorios): 20 conexiones durante 20s
+┌───────────────────┬─────────────────────────────────────┐
+│ (index)           │ Values                              │
+├───────────────────┼─────────────────────────────────────┤
+│ escenario         │ 'Dashboard resumen (7 territorios)' │
+│ solicitudes       │ 215                                 │
+│ rps_promedio      │ 10.75                               │
+│ latencia_p50_ms   │ 1541                                │
+│ latencia_p90_ms   │ 2618                                │
+│ latencia_p99_ms   │ 2911                                │
+│ latencia_max_ms   │ 3198                                │
+│ tasa_error        │ 0                                   │
+│ cumple_p90_800ms  │ false                               │
+│ cumple_error_1pct │ true                                │
+│ fecha             │ '2026-12-08T21:52:38.631Z'          │
+└───────────────────┴─────────────────────────────────────┘
+
+▶ Listado beneficiarios: 20 conexiones durante 20s
+┌───────────────────┬────────────────────────────┐
+│ (index)           │ Values                     │
+├───────────────────┼────────────────────────────┤
+│ escenario         │ 'Listado beneficiarios'    │
+│ solicitudes       │ 358                        │
+│ rps_promedio      │ 17.9                       │
+│ latencia_p50_ms   │ 1072                       │
+│ latencia_p90_ms   │ 1491                       │
+│ latencia_p99_ms   │ 3550                       │
+│ latencia_max_ms   │ 4114                       │
+│ tasa_error        │ 0                          │
+│ cumple_p90_800ms  │ false                      │
+│ cumple_error_1pct │ true                       │
+│ fecha             │ '2026-12-08T21:52:58.653Z' │
+└───────────────────┴────────────────────────────┘
+Evidencia guardada en prueba-carga-produccion.json

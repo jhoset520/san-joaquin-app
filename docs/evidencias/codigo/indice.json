@@ -72,6 +72,15 @@
     "titulo": "Conexión API ↔ PostgreSQL (Supabase): pool TLS y transacciones"
   },
   {
+    "archivo": "10-funcion-vercel.png",
+    "fuente": "api/index.js",
+    "lineas": [
+      1,
+      36
+    ],
+    "titulo": "API publicada como función serverless de Vercel"
+  },
+  {
     "archivo": "09-bitacora-inmutable.png",
     "fuente": "server/db/schema.sql",
     "lineas": [

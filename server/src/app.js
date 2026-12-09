@@ -17,7 +17,7 @@ export function createApp({ db, config, logger = console }) {
   const deps = { db, config };
 
   app.disable('x-powered-by');
-  app.set('trust proxy', 1); // Render/Vercel están detrás de un proxy: IP real para rate limit y auditoría
+  app.set('trust proxy', 1); // Vercel está detrás de un proxy: IP real para rate limit y auditoría
   app.use(helmet());
   app.use(cors({
     origin: (origin, cb) => cb(null, !origin || config.corsOrigins.includes(origin)),
@@ -36,8 +36,10 @@ export function createApp({ db, config, logger = console }) {
     let estadoDb = 'ok';
     try {
       await db.query('select 1');
-    } catch {
+    } catch (err) {
       estadoDb = 'error';
+      // Sólo código y mensaje del driver (nunca la cadena de conexión).
+      console.error('[health] fallo BD:', err.code || '', err.message);
     }
     res.status(estadoDb === 'ok' ? 200 : 503).json({
       estado: estadoDb === 'ok' ? 'ok' : 'degradado',

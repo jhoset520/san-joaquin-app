@@ -1,10 +1,10 @@
-# Mantiene despierto el backend gratuito de Render en horario hábil (Chile),
-# evitando la espera de ~50 s en la primera solicitud durante la demo.
-# Configure el secreto API_URL (https://<servicio>.onrender.com) en GitHub.
+# Consulta /api/health una vez al día. La consulta toca la base de datos, lo
+# que evita que Supabase pause el proyecto gratuito por 7 días sin actividad,
+# y deja un registro diario de que el sistema publicado responde.
 name: Keepalive API
 on:
   schedule:
-    - cron: '*/10 11-23 * * 1-5'   # cada 10 min, 08:00–20:00 hora de Chile
+    - cron: '0 12 * * *'   # todos los días, 09:00 hora de Chile
   workflow_dispatch:
 
 jobs:
@@ -12,4 +12,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Health check
-        run: curl -fsS --retry 3 --retry-delay 20 --max-time 90 "${{ secrets.API_URL }}/api/health"
+        run: curl -fsS --retry 3 --retry-delay 20 --max-time 60 "${APP_URL:-https://san-joaquin-app.vercel.app}/api/health"
+        env:
+          APP_URL: ${{ vars.APP_URL }}

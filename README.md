@@ -8,10 +8,10 @@ Proyecto Integrado TIHI43 · Evaluación 4: entrega final y defensa técnica.
 Navegador / móvil (JJVV en terreno)
         │  HTTPS
         ▼
-Frontend SPA React + Vite ──────────────► Vercel
-        │  HTTPS · JSON · Authorization: Bearer <JWT>
+Frontend SPA React + Vite ──────────────► Vercel (sitio estático)
+        │  HTTPS · JSON · Authorization: Bearer <JWT> · mismo dominio /api
         ▼
-API REST Node.js + Express ─────────────► Render
+API REST Node.js + Express ─────────────► Vercel (función serverless api/index.js)
   helmet · CORS · rate limit · zod · JWT HS256 · RBAC por permisos
         │  TLS (pg)
         ▼
@@ -27,6 +27,7 @@ Supabase PostgreSQL ────────────────────
 |---|---|
 | `src/` | Frontend (vistas por rol, escáner de cédula con ZXing) |
 | `server/src/` | API REST (rutas, middleware JWT/RBAC, lógica de negocio) |
+| `api/index.js`, `vercel.json` | Publicación de la API como función de Vercel en el mismo dominio |
 | `server/db/schema.sql` | Migración idempotente de la base de datos |
 | `server/test/` | Pruebas unitarias, de seguridad y de integración con PostgreSQL real |
 | `server/db/datos_prueba.sql` | Datos de prueba (DML): 5 cuentas de demostración, 3 compras, 120 beneficiarios |
@@ -52,8 +53,8 @@ El modo local carga `server/db/schema.sql` y `server/db/datos_prueba.sql`; las c
 ```bash
 npm test --prefix server                 # 84 pruebas: unitarias, seguridad, flujos E2E y script de BD sobre PostgreSQL
 npm run verificar-bd --prefix server     # ejecuta schema.sql + datos_prueba.sql y prueba restricciones e integridad
-BASE_URL=https://<api>.onrender.com npm run smoke --prefix server
-BASE_URL=https://<api>.onrender.com TOKEN=<jwt> npm run load-test --prefix server
+BASE_URL=https://san-joaquin-app.vercel.app npm run smoke --prefix server
+BASE_URL=https://san-joaquin-app.vercel.app TOKEN=<jwt> npm run load-test --prefix server
 ```
 
 Los scripts `smoke` y `load-test` guardan un JSON de evidencia con fecha y hora (`evidencia-*.json`).
@@ -80,24 +81,29 @@ Las instrucciones están en [docs/PLAN_PRUEBAS.md](docs/PLAN_PRUEBAS.md).
    npm run crear-admin --prefix server -- admin@sanjoaquin.cl "Administrador DIDECO"
    ```
 
-> ⚠ La migración **cierra el acceso directo con la anon key**. Desde ese momento, la versión anterior del frontend deja de funcionar. Hay que desplegar el backend y el frontend nuevos a la vez.
+> ⚠ La migración **cierra el acceso directo con la anon key**. Desde ese momento, la versión anterior del sitio deja de funcionar hasta publicar la nueva (paso 2).
 
-### 2. Backend (Render)
-1. Subir el repositorio a GitHub.
-2. En Render, ir a **New → Blueprint**, elegir el repositorio y confirmar. Render usa `render.yaml`.
-3. Completar las variables `DATABASE_URL` y `CORS_ORIGINS`. `CORS_ORIGINS` es la URL exacta de Vercel, sin `/` final.
-4. Verificar `https://<servicio>.onrender.com/api/health` → `{"estado":"ok","db":"ok"}`.
+### 2. Frontend y API en Vercel (un solo proyecto)
+El frontend se publica como sitio estático y la API como función serverless (`api/index.js`) en el **mismo dominio**: el navegador llama a `/api/...` y no hace falta configurar la URL de la API.
 
-> El plan gratuito de Render se suspende tras 15 min sin uso y tarda ~50 s en despertar. **Abrir `/api/health` unos minutos antes de la demo.**
+1. En Vercel, **Settings → Environment Variables** (entorno Production), crear:
+   - `DATABASE_URL`: cadena de Supabase en modo **Transaction pooler** (puerto **6543**), recomendado para funciones serverless.
+   - `JWT_SECRET`: texto aleatorio de al menos 32 caracteres (puede ser el mismo de `server/.env`).
+   - `CORS_ORIGINS`: `https://san-joaquin-app.vercel.app`
+   - Si existe una variable `VITE_API_URL` de una versión anterior, **eliminarla**.
+2. Publicar desde la raíz del proyecto (la carpeta ya está vinculada al proyecto de Vercel):
+   ```bash
+   npx vercel --prod
+   ```
+   O conectar el repositorio de GitHub en Vercel para que cada push a `main` publique solo. `vercel.json` instala las dependencias de `server/`, compila el frontend y enruta `/api/*` a la función.
+3. Verificar `https://san-joaquin-app.vercel.app/api/health` → `{"estado":"ok","db":"ok"}` e ingresar al sitio.
 
-### 3. Frontend (Vercel)
-1. En **Settings → Environment Variables**, crear `VITE_API_URL=https://<servicio>.onrender.com`.
-2. Volver a desplegar con `vercel --prod` o con un push. El escáner de cédula requiere HTTPS, y Vercel ya lo provee.
+El escáner de cédula requiere HTTPS, y Vercel ya lo provee.
 
-### 4. Integración continua y keepalive
-`.github/workflows/ci.yml` ejecuta lint, pruebas y build en cada push. Vercel y Render despliegan automáticamente desde `main`.
+### 3. Integración continua y keepalive
+`.github/workflows/ci.yml` ejecuta lint, pruebas y build en cada push.
 
-`.github/workflows/keepalive.yml` consulta `/api/health` cada 10 minutos en horario hábil para que Render no se suspenda (y Supabase no se pause) antes de la demo. Requiere crear el secreto **`API_URL`** en GitHub (**Settings → Secrets and variables → Actions**) con la URL de Render, sin `/` final.
+`.github/workflows/keepalive.yml` consulta `/api/health` una vez al día para que Supabase no pause el proyecto gratuito tras 7 días sin actividad. Usa `https://san-joaquin-app.vercel.app` o, si se define, la variable de repositorio `APP_URL`.
 
 ## Entrega final (EV4)
 

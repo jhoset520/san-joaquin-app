@@ -2,7 +2,7 @@
 // Genera evidencia con fecha/hora para la matriz de QA (Capítulo 4).
 //
 // Uso:
-//   BASE_URL=https://<api>.onrender.com npm run smoke
+//   BASE_URL=https://san-joaquin-app.vercel.app npm run smoke
 //   (opcional) ADMIN_EMAIL=... ADMIN_PASS=...  JJVV_EMAIL=... JJVV_PASS=...
 //              ORIGEN_PERMITIDO=https://<front>.vercel.app
 import { writeFile } from 'node:fs/promises';

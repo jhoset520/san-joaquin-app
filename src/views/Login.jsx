@@ -11,7 +11,7 @@ export default function Login({ onIngreso }) {
   // 'verificando' | 'lento' | 'ok' | 'caido'
   const [servidor, setServidor] = useState('verificando');
 
-  // Despierta el backend (el plan gratuito de Render se suspende sin uso)
+  // Verifica la API y la BD al cargar (la primera petición puede tardar mientras arrancan)
   useEffect(() => {
     let vigente = true;
     const lento = setTimeout(() => vigente && setServidor((s) => (s === 'verificando' ? 'lento' : s)), 2500);
@@ -57,7 +57,7 @@ export default function Login({ onIngreso }) {
             <p>Plataforma Navideña · Dirección de Desarrollo Comunitario</p>
           </header>
           <form onSubmit={enviar} noValidate>
-            {servidor === 'lento' && <Aviso tipo="info">Conectando con el servidor… la primera conexión del día puede tardar hasta un minuto.</Aviso>}
+            {servidor === 'lento' && <Aviso tipo="info">Conectando con el servidor… la primera conexión puede tardar unos segundos.</Aviso>}
             {servidor === 'caido' && <Aviso tipo="error">El servidor no responde. Intente nuevamente en unos minutos o contacte a soporte DIDECO.</Aviso>}
             <AvisoError error={error} onCerrar={() => setError(null)} />
             <Campo etiqueta="Correo institucional">

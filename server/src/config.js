@@ -10,7 +10,7 @@ export function cargarConfig(env = process.env) {
     jwtSecret,
     jwtExpira: env.JWT_EXPIRA || '8h',
     corsOrigins: (env.CORS_ORIGINS || 'http://localhost:5173')
-      .split(',').map((s) => s.trim()).filter(Boolean),
+      .split(',').map((s) => s.trim().replace(/\/+$/, '')).filter(Boolean),
     // Dominio obligatorio para cuentas nuevas ("" = sin restricción)
     dominioCorreo: env.DOMINIO_CORREO ?? 'sanjoaquin.cl',
     loginMaxIntentos: Number(env.LOGIN_MAX_INTENTOS || 5),

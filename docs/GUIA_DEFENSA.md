@@ -24,7 +24,7 @@ No hay que presentar cifras inventadas. Pidan a la Municipalidad, o declaren com
 | C: costo promedio de un juguete (CLP) | _[completar]_ | Órdenes de compra de Mercado Público |
 | H: horas de funcionarios para consolidar planillas y armar reportes | _[completar]_ | Entrevista a DIDECO |
 | V: valor hora de un funcionario (CLP) | _[completar]_ | Escala municipal |
-| I: costo anual de infraestructura | USD 0 en planes gratuitos; consultar el precio de los planes pagados | Vercel, Render y Supabase |
+| I: costo anual de infraestructura | USD 0 en planes gratuitos; consultar el precio de los planes pagados | Vercel y Supabase |
 
 - **Ahorro por duplicados evitados** = B × d × C
 - **Ahorro en horas de trabajo** = H × V
@@ -38,7 +38,7 @@ Resumir en una lámina el contenido de [PLAN_MANTENIMIENTO.md](PLAN_MANTENIMIENT
 
 ## 2. Lista de verificación antes de la demo
 
-- [ ] 10 minutos antes: abrir `https://<api>.onrender.com/api/health` para despertar el servidor.
+- [ ] 10 minutos antes: abrir `https://san-joaquin-app.vercel.app/api/health` y confirmar `"db":"ok"`.
 - [ ] Probar el ingreso con las 4 cuentas de demostración (`admin@`, `supervisor@`, `jjvv1@`, `jjvv2@sanjoaquin.cl`).
 - [ ] Celular con datos móviles y el permiso de cámara concedido al sitio de Vercel; tener a mano una cédula real del tutor de prueba.
 - [ ] Un menor de prueba ya inscrito en la JJVV 2, para demostrar la duplicidad desde la JJVV 1.
@@ -49,7 +49,7 @@ Resumir en una lámina el contenido de [PLAN_MANTENIMIENTO.md](PLAN_MANTENIMIENT
 
 | Min | Quién | Flujo | Qué mostrar |
 |---|---|---|---|
-| 0–2 | Integrante 1 | Contexto y valor | Los cuellos de botella y la arquitectura de tres capas |
+| 0–2 | Integrante 1 | Contexto y valor | Los cuellos de botella y la arquitectura de tres capas (React y API en Vercel, PostgreSQL en Supabase) |
 | 2–4 | Integrante 2 | Autenticación | Sin autoregistro; clave incorrecta con mensaje genérico; el Supervisor crea un Representante; ingreso con clave temporal y cambio obligatorio |
 | 4–7 | Integrante 3 | Registro y terreno | Inscripción con RUT y con IPE; duplicado desde otra JJVV → OBSERVADO; entrega escaneando la cédula desde el celular; RUN equivocado → rechazo |
 | 7–10 | Integrante 4 | Gestión municipal | Monitor en vivo (actualiza la entrega recién hecha); bandeja de observados; proyección de compras; bitácora → Verificar integridad → Reporte Contraloría |
@@ -83,8 +83,11 @@ Desde Usuarios y roles se crea el rol y se marcan sus permisos. El código autor
 **¿Qué normalización tiene el modelo?**
 3FN en las tablas transaccionales, con tres desnormalizaciones justificadas: el territorio en beneficiarios (fotografía histórica y compatibilidad), y el correo como texto y el JSONB en la bitácora (debe sobrevivir a cualquier cambio en otras tablas). El detalle está en la sección 4.1 del informe.
 
-**¿Qué pasa si se cae Render o Supabase el día de la entrega?**
-Los datos persisten en Supabase. Si se cae la API, se reinicia desde Render; el plan B de la demo es el modo local. Para producción real, el plan de mantenimiento recomienda planes pagados durante la campaña y respaldos semanales con `pg_dump`.
+**¿Por qué la API corre en Vercel y no en un servidor propio?**
+Vercel ejecuta la misma aplicación Express como función serverless en el mismo dominio del frontend (`/api`). No hay un servidor que mantener encendido, el certificado HTTPS es automático y no hace falta configurar CORS entre dominios. En local la misma API corre con `npm run dev --prefix server`.
+
+**¿Qué pasa si se cae Vercel o Supabase el día de la entrega?**
+Los datos persisten en Supabase. El plan B de la demo es el modo local. Para producción real, el plan de mantenimiento recomienda planes pagados durante la campaña y respaldos semanales con `pg_dump`.
 
 **¿Cómo probaron el sistema?**
 84 pruebas automatizadas (unitarias, de seguridad y de integración sobre PostgreSQL real con PGlite), un smoke test de 15 casos contra la API desplegada y una prueba de carga con autocannon. La CI las ejecuta en cada push.

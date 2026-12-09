@@ -1,6 +1,8 @@
 // Cliente de la API REST. El frontend ya no se conecta directo a la base de
 // datos: toda operación pasa por el backend con JWT y control RBAC.
-const BASE = (import.meta.env.VITE_API_URL || 'http://localhost:3000').replace(/\/$/, '');
+// En producción la API vive en el mismo dominio (función /api de Vercel), por
+// lo que basta una ruta relativa. En desarrollo apunta al servidor local.
+const BASE = (import.meta.env.VITE_API_URL ?? (import.meta.env.DEV ? 'http://localhost:3000' : '')).replace(/\/$/, '');
 const CLAVE_TOKEN = 'sj_token';
 
 let token = sessionStorage.getItem(CLAVE_TOKEN);

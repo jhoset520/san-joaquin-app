@@ -1,0 +1,48 @@
+✔ SMK-01 [Infraestructura] Health check de API y BD cloud
+    esperado: HTTP 200, db=ok
+    obtenido: HTTP 200, db=ok (1233 ms)
+✔ SEG-01 [M1 Autenticación] Intento de autoregistro
+    esperado: HTTP 403 AUTOREGISTRO_DESHABILITADO
+    obtenido: HTTP 403 AUTOREGISTRO_DESHABILITADO
+✔ SEG-02 [M1 Autenticación] Acceso a datos sin token
+    esperado: HTTP 401
+    obtenido: HTTP 401 NO_AUTENTICADO
+✔ SEG-03 [M1 Autenticación] Token JWT falsificado (firma inválida)
+    esperado: HTTP 401 TOKEN_INVALIDO
+    obtenido: HTTP 401 TOKEN_INVALIDO
+✔ SEG-04 [M1 Autenticación] Login con credenciales inexistentes
+    esperado: HTTP 401 mensaje genérico
+    obtenido: HTTP 401 "Correo o contraseña incorrectos"
+✔ SEG-05 [Seguridad HTTP] Cabeceras de seguridad (helmet)
+    esperado: HSTS, nosniff, frame-options presentes
+    obtenido: Todas presentes
+✔ SEG-06 [Seguridad HTTP] CORS rechaza origen no autorizado
+    esperado: Sin Access-Control-Allow-Origin
+    obtenido: Sin cabecera ACAO
+✔ SEG-07 [Seguridad HTTP] CORS permite el frontend oficial
+    esperado: ACAO = origen del frontend
+    obtenido: ACAO=https://san-joaquin-app.vercel.app
+✔ SEG-08 [Seguridad HTTP] JSON malformado
+    esperado: HTTP 400 JSON_INVALIDO sin stack trace
+    obtenido: HTTP 400 JSON_INVALIDO
+✔ FUN-01 [M1 Autenticación] Login de administrador
+    esperado: HTTP 200 con JWT
+    obtenido: JWT recibido, rol SUPER_ADMIN
+✔ FUN-02 [M4 Dashboard] Resumen por 7 territorios y 3 tramos
+    esperado: 7 territorios, tramos 0-3/4-7/8-10
+    obtenido: HTTP 200, 7 territorios, tramos 0-3,4-7,8-10,FUERA_RANGO (1155 ms)
+✔ SEG-09 [M2 Registro] Inyección SQL en búsqueda
+    esperado: HTTP 200 sin error, consulta parametrizada
+    obtenido: HTTP 200, 0 resultados
+✔ FUN-03 [M4 Auditoría] Integridad de la cadena de hash de la bitácora
+    esperado: integra=true
+    obtenido: HTTP 200, integra=true, 17 eventos
+✔ SEG-10 [M1 RBAC] Representante JJVV intenta ver dashboard municipal
+    esperado: HTTP 403 SIN_PERMISO
+    obtenido: HTTP 403 SIN_PERMISO
+✔ SEG-11 [M1 RBAC] Representante JJVV intenta crear usuarios
+    esperado: HTTP 403 SIN_PERMISO
+    obtenido: HTTP 403 SIN_PERMISO
+
+Resultado: 15/15 aprobados contra https://san-joaquin-app.vercel.app
+Evidencia guardada en smoke-test-produccion.json

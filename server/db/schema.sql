@@ -160,6 +160,31 @@ alter table beneficiarios add column if not exists revision_comentario text;
 alter table beneficiarios add column if not exists revisado_por        text;
 alter table beneficiarios add column if not exists fecha_revision      timestamptz;
 
+-- Bases heredadas de la versión anterior (Supabase Auth) tenían registrado_por uuid con FK a auth.users.
+-- La API guarda el correo del usuario que registra, por lo que la columna debe ser text.
+do $$
+declare r record;
+begin
+  if exists (select 1 from information_schema.columns
+              where table_schema = 'public' and table_name = 'beneficiarios'
+                and column_name = 'registrado_por' and data_type <> 'text') then
+    for r in select c.conname from pg_constraint c
+               join pg_attribute a on a.attrelid = c.conrelid and a.attnum = any (c.conkey)
+              where c.conrelid = 'beneficiarios'::regclass and c.contype = 'f' and a.attname = 'registrado_por'
+    loop
+      execute format('alter table beneficiarios drop constraint %I', r.conname);
+    end loop;
+    alter table beneficiarios alter column registrado_por type text using registrado_por::text;
+  end if;
+  -- La app anterior también enlazaba jjvv_id a la tabla legada juntas_vecinos; el modelo actual usa jjvv (fk_benef_jjvv).
+  for r in select c.conname from pg_constraint c
+            where c.conrelid = 'beneficiarios'::regclass and c.contype = 'f'
+              and c.confrelid::regclass::text in ('juntas_vecinos', 'public.juntas_vecinos')
+  loop
+    execute format('alter table beneficiarios drop constraint %I', r.conname);
+  end loop;
+end $$;
+
 -- Defaults en el servidor de BD (la versión anterior los fijaba el navegador)
 alter table beneficiarios alter column fecha_registro      set default now();
 alter table beneficiarios alter column estado_entrega      set default 'Pendiente';

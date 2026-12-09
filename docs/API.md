@@ -1,6 +1,6 @@
 # Matriz de endpoints API REST (Capítulo 2)
 
-Base: `https://<servicio>.onrender.com/api` · Formato JSON · Autenticación: `Authorization: Bearer <JWT>`.
+Base: `https://san-joaquin-app.vercel.app/api` (función serverless en el mismo dominio del frontend) · Formato JSON · Autenticación: `Authorization: Bearer <JWT>`.
 
 ## Seguridad transversal
 
