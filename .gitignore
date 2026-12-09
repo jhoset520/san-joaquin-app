@@ -32,3 +32,4 @@ server/evidencia-*.json
 
 # Entrega final generada
 entrega/*.zip
+entrega/*.rar

@@ -6,7 +6,8 @@
 #
 # Uso (desde la raíz del proyecto, en PowerShell):
 #   powershell -ExecutionPolicy Bypass -File scripts/empaquetar-entrega.ps1 -Grupo 3
-param([string]$Grupo = 'X')
+#   powershell -ExecutionPolicy Bypass -File scripts/empaquetar-entrega.ps1 -Nombre JhosetRodriguez
+param([string]$Grupo = 'X', [string]$Nombre = '')
 
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.IO.Compression
@@ -26,7 +27,7 @@ function New-ZipPortable([string]$origen, [string]$destino, [bool]$incluirBase) 
   } finally { $zip.Dispose(); $fs.Dispose() }
 }
 $raiz = Split-Path -Parent $PSScriptRoot
-$nombre = "EntregaFinal_Grupo${Grupo}_TIHI43"
+$nombre = if ($Nombre) { "EntregaFinal_${Nombre}_TIHI43" } else { "EntregaFinal_Grupo${Grupo}_TIHI43" }
 $salida = Join-Path $raiz 'entrega'
 $stage = Join-Path ([IO.Path]::GetTempPath()) $nombre
 $avisos = @()
