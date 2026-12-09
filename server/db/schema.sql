@@ -185,6 +185,11 @@ begin
   end loop;
 end $$;
 
+-- La versión anterior exigía RUN y nombre del tutor; el modelo actual admite tutores sin RUN
+-- nacional (retiro subsidiario) y el nombre es opcional. DROP NOT NULL es idempotente.
+alter table beneficiarios alter column rut_tutor    drop not null;
+alter table beneficiarios alter column nombre_tutor drop not null;
+
 -- Defaults en el servidor de BD (la versión anterior los fijaba el navegador)
 alter table beneficiarios alter column fecha_registro      set default now();
 alter table beneficiarios alter column estado_entrega      set default 'Pendiente';

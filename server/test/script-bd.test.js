@@ -41,6 +41,14 @@ describe('Script de base de datos (DDL + DML)', () => {
     const { rows } = await pg.query(`select (select count(*) from usuarios)::int as u, (select count(*) from beneficiarios)::int as b,
       (select count(*) from compras_juguetes)::int as c, (select count(*) from territorios)::int as t`);
     expect(rows[0]).toEqual({ u: 5, b: 120, c: 3, t: 7 });
+
+    // Base heredada de la versión anterior: exigía RUN y nombre del tutor.
+    // Al volver a ejecutar la migración debe aceptar un tutor sin RUN nacional.
+    await pg.exec('alter table beneficiarios alter column rut_tutor set not null; alter table beneficiarios alter column nombre_tutor set not null;');
+    await pg.exec(await leer('schema.sql'));
+    const sinRun = await pg.query(`insert into beneficiarios (rut_menor, nombres_menor, apellidos_menor, fecha_nacimiento, sexo, tutor_sin_run)
+      values ('25345678-7', 'A', 'B', '2018-01-02', 'Masculino', true) returning id`);
+    await pg.query('delete from beneficiarios where id = $1', [sinRun.rows[0].id]);
   });
 
   it('todos los RUT de prueba son válidos (Módulo 11)', async () => {
