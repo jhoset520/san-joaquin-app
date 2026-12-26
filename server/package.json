@@ -18,7 +18,8 @@
     "dev:local": "node scripts/dev-local.js",
     "seed": "node --env-file-if-exists=.env scripts/seed.js",
     "generar-datos": "node scripts/generar-datos-prueba.js",
-    "verificar-bd": "node scripts/verificar-script-bd.js"
+    "verificar-bd": "node scripts/verificar-script-bd.js",
+    "generar-secreto": "node -e \"console.log(require('node:crypto').randomBytes(48).toString('base64'))\""
   },
   "dependencies": {
     "bcryptjs": "^3.0.2",

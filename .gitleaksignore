@@ -1,0 +1,5 @@
+# Falsos positivos verificados en el commit inicial (ya corregidos en el código):
+# - .env.example: variable vacía; la regla tomaba la línea siguiente como valor.
+# - smoke-test.js: JWT falso a propósito para probar que la API rechaza firmas inválidas.
+4ac3b1d931e7111a5ffba32662c740b860532a34:server/.env.example:generic-api-key:10
+4ac3b1d931e7111a5ffba32662c740b860532a34:server/scripts/smoke-test.js:jwt:60

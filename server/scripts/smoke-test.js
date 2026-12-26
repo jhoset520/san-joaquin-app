@@ -57,7 +57,8 @@ await caso('SEG-02', 'M1 Autenticación', 'Acceso a datos sin token', 'HTTP 401'
 });
 
 await caso('SEG-03', 'M1 Autenticación', 'Token JWT falsificado (firma inválida)', 'HTTP 401 TOKEN_INVALIDO', async () => {
-  const falso = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ4Iiwicm9sIjoiU1VQRVJfQURNSU4ifQ.firmafalsa';
+  const b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
+  const falso = `${b64({ alg: 'HS256', typ: 'JWT' })}.${b64({ sub: 'x', rol: 'SUPER_ADMIN' })}.firmafalsa`;
   const r = await llamar('/dashboard/resumen', { token: falso });
   return { obtenido: `HTTP ${r.status} ${r.json?.codigo}`, ok: r.status === 401 && r.json?.codigo === 'TOKEN_INVALIDO' };
 });

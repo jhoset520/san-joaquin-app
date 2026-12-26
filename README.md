@@ -33,7 +33,7 @@ Aplicación web para inscribir a niños y niñas beneficiarios de la campaña na
 | Base de datos | PostgreSQL en Supabase |
 | Despliegue | Vercel (sitio estático + función serverless en el mismo dominio) |
 | Pruebas | Vitest, Supertest, PGlite (PostgreSQL embebido), autocannon |
-| CI | GitHub Actions: lint, pruebas y build en cada push |
+| CI | GitHub Actions: Gitleaks, npm audit, lint, pruebas y build en cada push |
 
 ## Arquitectura
 
@@ -65,6 +65,7 @@ Más detalle: [endpoints de la API](docs/API.md), [modelo de datos](docs/modelo-
 - Cabeceras de seguridad con helmet y CORS restringido a orígenes conocidos.
 - Neutralización de inyección de fórmulas en los CSV exportados.
 - Bitácora protegida por triggers contra `UPDATE`, `DELETE` y `TRUNCATE`, con verificación de la cadena de hash.
+- En cada push, la CI busca secretos en todo el historial con Gitleaks y bloquea dependencias con vulnerabilidades altas o críticas (`npm audit`).
 
 ## Ejecutar en local
 

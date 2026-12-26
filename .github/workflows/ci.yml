@@ -1,11 +1,32 @@
-# Integración continua: cada push/PR ejecuta lint, pruebas y build.
+# Integración continua: cada push/PR ejecuta análisis de seguridad, lint, pruebas y build.
 name: CI
 on:
   push:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
+  seguridad:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Búsqueda de secretos (Gitleaks)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Dependencias vulnerables del frontend (npm audit)
+        run: npm audit --audit-level=high
+      - name: Dependencias vulnerables de la API (npm audit)
+        run: npm audit --audit-level=high --prefix server
+
   backend:
     runs-on: ubuntu-latest
     defaults:
