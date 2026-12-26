@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Modelo de datos — Sistema de Beneficios San Joaquín</title>
+<style>
+  @page { size: 1600px 1180px; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Segoe UI', Roboto, sans-serif; background: #fff; color: #1c2430; }
+  #lienzo { position: relative; width: 1600px; height: 1180px; padding: 24px 32px; }
+  h1 { margin: 0; font-size: 26px; color: #4a148c; }
+  .sub { margin: 4px 0 0; color: #546e7a; font-size: 14px; }
+  .tabla { position: absolute; width: 330px; border: 2px solid #4a148c; border-radius: 8px; background: #fff; font-size: 13px; overflow: hidden; z-index: 2; box-shadow: 0 2px 6px rgba(0,0,0,.08); }
+  .tabla.log { border-color: #00695c; }
+  .tabla.log h2 { background: #00695c; }
+  .tabla.ref { border-color: #33691e; }
+  .tabla.ref h2 { background: #558b2f; }
+  .tabla h2 { margin: 0; padding: 7px 10px; font-size: 15px; color: #fff; background: #4a148c; display: flex; justify-content: space-between; }
+  .tabla h2 small { font-weight: 400; opacity: .85; font-size: 11px; align-self: center; }
+  .col { display: grid; grid-template-columns: 34px 1fr auto; gap: 4px; padding: 2.5px 10px; border-bottom: 1px solid #eef0f3; }
+  .col:last-child { border-bottom: none; }
+  .k { font-weight: 800; font-size: 10px; align-self: center; }
+  .pk { color: #c62828; }
+  .fk { color: #1565c0; }
+  .uk { color: #6a1b9a; }
+  .t { color: #78909c; font-size: 11.5px; font-family: Consolas, monospace; }
+  .n { font-family: Consolas, monospace; }
+  .col.pkrow .n { font-weight: 700; }
+  svg { position: absolute; inset: 0; z-index: 1; }
+  .card { font: 700 13px 'Segoe UI'; fill: #263238; }
+  .leyenda { position: absolute; left: 32px; bottom: 22px; font-size: 13px; color: #37474f; display: flex; gap: 22px; flex-wrap: wrap; width: 1530px; }
+  .leyenda b { font-family: Consolas, monospace; }
+</style>
+</head>
+<body>
+<div id="lienzo">
+  <h1>Modelo de datos físico — Sistema Municipal de Gestión y Trazabilidad de Beneficios</h1>
+  <p class="sub">PostgreSQL 15+ (Supabase) · 9 tablas · 3FN · esquema <b>public</b> · generado desde <b>server/db/schema.sql</b></p>
+
+  <div class="tabla" id="roles" style="left:40px; top:110px">
+    <h2>roles <small>RBAC</small></h2>
+    <div class="col pkrow"><span class="k pk">PK</span><span class="n">codigo</span><span class="t">text</span></div>
+    <div class="col"><span class="k"></span><span class="n">nombre</span><span class="t">text NN</span></div>
+    <div class="col"><span class="k"></span><span class="n">descripcion</span><span class="t">text</span></div>
+    <div class="col"><span class="k"></span><span class="n">es_sistema</span><span class="t">boolean</span></div>
+    <div class="col"><span class="k"></span><span class="n">creado_en</span><span class="t">timestamptz</span></div>
+  </div>
+
+  <div class="tabla" id="rol_permisos" style="left:520px; top:140px">
+    <h2>rol_permisos <small>tabla intermedia N:M</small></h2>
+    <div class="col pkrow"><span class="k pk">PK FK</span><span class="n">rol_codigo</span><span class="t">text</span></div>
+    <div class="col pkrow"><span class="k pk">PK FK</span><span class="n">permiso_codigo</span><span class="t">text</span></div>
+  </div>
+
+  <div class="tabla" id="permisos" style="left:1000px; top:140px">
+    <h2>permisos <small>catálogo</small></h2>
+    <div class="col pkrow"><span class="k pk">PK</span><span class="n">codigo</span><span class="t">text</span></div>
+    <div class="col"><span class="k"></span><span class="n">descripcion</span><span class="t">text NN</span></div>
+  </div>
+
+  <div class="tabla" id="usuarios" style="left:40px; top:360px">
+    <h2>usuarios <small>sin autoregistro</small></h2>
+    <div class="col pkrow"><span class="k pk">PK</span><span class="n">id</span><span class="t">uuid</span></div>
+    <div class="col"><span class="k uk">UQ</span><span class="n">email</span><span class="t">text NN</span></div>
+    <div class="col"><span class="k"></span><span class="n">nombre</span><span class="t">text NN</span></div>
+    <div class="col"><span class="k fk">FK</span><span class="n">rol_codigo</span><span class="t">text NN</span></div>
+    <div class="col"><span class="k fk">FK</span><span class="n">jjvv_id</span><span class="t">integer</span></div>
+    <div class="col"><span class="k"></span><span class="n">password_hash</span><span class="t">text (bcrypt)</span></div>
+    <div class="col"><span class="k"></span><span class="n">debe_cambiar_clave</span><span class="t">boolean</span></div>
+    <div class="col"><span class="k"></span><span class="n">activo</span><span class="t">boolean</span></div>
+    <div class="col"><span class="k"></span><span class="n">intentos_fallidos</span><span class="t">integer</span></div>
+    <div class="col"><span class="k"></span><span class="n">bloqueado_hasta</span><span class="t">timestamptz</span></div>
+    <div class="col"><span class="k"></span><span class="n">token_version</span><span class="t">integer</span></div>
+    <div class="col"><span class="k"></span><span class="n">ultimo_acceso</span><span class="t">timestamptz</span></div>
+    <div class="col"><span class="k fk">FK</span><span class="n">creado_por</span><span class="t">uuid</span></div>
+    <div class="col"><span class="k"></span><span class="n">creado_en</span><span class="t">timestamptz</span></div>
+  </div>
+
+  <div class="tabla ref" id="jjvv" style="left:520px; top:420px">
+    <h2>jjvv <small>Juntas de Vecinos</small></h2>
+    <div class="col pkrow"><span class="k pk">PK</span><span class="n">id</span><span class="t">serial</span></div>
+    <div class="col"><span class="k"></span><span class="n">nombre</span><span class="t">text NN</span></div>
+    <div class="col"><span class="k fk">FK</span><span class="n">territorio_id</span><span class="t">smallint NN</span></div>
+    <div class="col"><span class="k"></span><span class="n">activa</span><span class="t">boolean</span></div>
+  </div>
+
+  <div class="tabla ref" id="territorios" style="left:1000px; top:430px">
+    <h2>territorios <small>7 territorios</small></h2>
+    <div class="col pkrow"><span class="k pk">PK</span><span class="n">id</span><span class="t">smallint</span></div>
+    <div class="col"><span class="k"></span><span class="n">nombre</span><span class="t">text NN</span></div>
+  </div>
+
+  <div class="tabla" id="compras_juguetes" style="left:1240px; top:640px; width:320px">
+    <h2>compras_juguetes</h2>
+    <div class="col pkrow"><span class="k pk">PK</span><span class="n">id</span><span class="t">serial</span></div>
+    <div class="col"><span class="k"></span><span class="n">anio</span><span class="t">int CHECK</span></div>
+    <div class="col"><span class="k"></span><span class="n">tramo_edad</span><span class="t">text CHECK</span></div>
+    <div class="col"><span class="k"></span><span class="n">cantidad</span><span class="t">int CHECK &gt; 0</span></div>
+    <div class="col"><span class="k"></span><span class="n">orden_compra</span><span class="t">text</span></div>
+    <div class="col"><span class="k"></span><span class="n">proveedor</span><span class="t">text</span></div>
+    <div class="col"><span class="k"></span><span class="n">registrado_por</span><span class="t">text NN</span></div>
+    <div class="col"><span class="k"></span><span class="n">fecha_registro</span><span class="t">timestamptz</span></div>
+  </div>
+
+  <div class="tabla" id="beneficiarios" style="left:520px; top:640px; width:420px">
+    <h2>beneficiarios <small>menores 0–10 años</small></h2>
+    <div class="col pkrow"><span class="k pk">PK</span><span class="n">id</span><span class="t">bigserial</span></div>
+    <div class="col"><span class="k"></span><span class="n">tipo_identificacion</span><span class="t">text CHECK RUT|IPE</span></div>
+    <div class="col"><span class="k"></span><span class="n">rut_menor</span><span class="t">text NN (índice)</span></div>
+    <div class="col"><span class="k"></span><span class="n">nombres_menor / apellidos_menor</span><span class="t">text NN</span></div>
+    <div class="col"><span class="k"></span><span class="n">fecha_nacimiento</span><span class="t">date NN</span></div>
+    <div class="col"><span class="k"></span><span class="n">sexo</span><span class="t">text CHECK M|F</span></div>
+    <div class="col"><span class="k fk">FK</span><span class="n">territorio_id</span><span class="t">integer</span></div>
+    <div class="col"><span class="k fk">FK</span><span class="n">jjvv_id</span><span class="t">integer</span></div>
+    <div class="col"><span class="k"></span><span class="n">rut_tutor / nombre_tutor</span><span class="t">text</span></div>
+    <div class="col"><span class="k"></span><span class="n">tutor_sin_run</span><span class="t">boolean</span></div>
+    <div class="col"><span class="k"></span><span class="n">estado_registro</span><span class="t">CHECK REGULAR|OBSERVADO</span></div>
+    <div class="col"><span class="k"></span><span class="n">justificacion_duplicado</span><span class="t">text</span></div>
+    <div class="col"><span class="k"></span><span class="n">estado_entrega</span><span class="t">CHECK Pend.|Entr.|Anul.</span></div>
+    <div class="col"><span class="k"></span><span class="n">metodo_entrega</span><span class="t">QR|MANUAL|SUBSID.</span></div>
+    <div class="col"><span class="k"></span><span class="n">rut_retira / fecha_entrega / entregado_por</span><span class="t"></span></div>
+    <div class="col"><span class="k"></span><span class="n">retiro_subsidiario / observacion_retiro</span><span class="t"></span></div>
+    <div class="col"><span class="k"></span><span class="n">revision_resultado / comentario / revisado_por</span><span class="t"></span></div>
+    <div class="col"><span class="k"></span><span class="n">registrado_por / fecha_registro</span><span class="t">timestamptz</span></div>
+  </div>
+
+  <div class="tabla log" id="bitacora_auditoria" style="left:40px; top:770px; width:380px">
+    <h2>bitacora_auditoria <small>inmutable · JSONB</small></h2>
+    <div class="col pkrow"><span class="k pk">PK</span><span class="n">id</span><span class="t">bigserial</span></div>
+    <div class="col"><span class="k"></span><span class="n">fecha_evento</span><span class="t">timestamptz (servidor)</span></div>
+    <div class="col"><span class="k"></span><span class="n">usuario_id</span><span class="t">text (email)</span></div>
+    <div class="col"><span class="k"></span><span class="n">rol_usuario</span><span class="t">text</span></div>
+    <div class="col"><span class="k"></span><span class="n">tipo_accion</span><span class="t">text NN (índice)</span></div>
+    <div class="col"><span class="k">ref</span><span class="n">beneficiario_id</span><span class="t">bigint</span></div>
+    <div class="col"><span class="k"></span><span class="n">identificador_menor</span><span class="t">text</span></div>
+    <div class="col"><span class="k"></span><span class="n">detalles_operacion</span><span class="t">jsonb NN</span></div>
+    <div class="col"><span class="k"></span><span class="n">ip</span><span class="t">text</span></div>
+    <div class="col"><span class="k"></span><span class="n">hash_previo / hash</span><span class="t">text SHA-256</span></div>
+  </div>
+
+  <svg id="lineas" width="1600" height="1180"></svg>
+
+  <div class="leyenda">
+    <span><b class="pk">PK</b> llave primaria</span>
+    <span><b class="fk">FK</b> llave foránea</span>
+    <span><b class="uk">UQ</b> único</span>
+    <span>── relación con FK (1 : N)</span>
+    <span>- - - referencia lógica sin FK: bitacora.beneficiario_id y bitacora.usuario_id (la bitácora conserva eventos aunque cambie el dato de origen)</span>
+    <span>Bitácora: triggers bloquean UPDATE/DELETE/TRUNCATE y encadenan hash SHA-256</span>
+    <span>RLS activo en todas las tablas; sólo la API accede</span>
+  </div>
+</div>
+<script>
+  const svg = document.getElementById('lineas');
+  const caja = (id) => { const e = document.getElementById(id); return { x: e.offsetLeft, y: e.offsetTop, w: e.offsetWidth, h: e.offsetHeight }; };
+  const lado = (b, s, f = 0.5) => ({
+    l: { x: b.x, y: b.y + b.h * f }, r: { x: b.x + b.w, y: b.y + b.h * f },
+    t: { x: b.x + b.w * f, y: b.y }, b: { x: b.x + b.w * f, y: b.y + b.h },
+  }[s]);
+  function rel(desde, sDe, hacia, sHa, { c1 = '1', c2 = 'N', punteada = false, fd = 0.5, fh = 0.5, etiqueta } = {}) {
+    const a = lado(caja(desde), sDe, fd), b = lado(caja(hacia), sHa, fh);
+    const horiz = (s) => s === 'l' || s === 'r';
+    const off = 50;
+    const p1 = { x: a.x + (sDe === 'r' ? off : sDe === 'l' ? -off : 0), y: a.y + (sDe === 'b' ? off : sDe === 't' ? -off : 0) };
+    const p2 = { x: b.x + (sHa === 'r' ? off : sHa === 'l' ? -off : 0), y: b.y + (sHa === 'b' ? off : sHa === 't' ? -off : 0) };
+    const d = `M${a.x},${a.y} C${p1.x},${p1.y} ${p2.x},${p2.y} ${b.x},${b.y}`;
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', d); path.setAttribute('fill', 'none');
+    path.setAttribute('stroke', punteada ? '#00897b' : '#455a64'); path.setAttribute('stroke-width', '2');
+    if (punteada) path.setAttribute('stroke-dasharray', '7 5');
+    svg.appendChild(path);
+    const txt = (p, t, s) => {
+      const e = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      const dx = s === 'r' ? 8 : s === 'l' ? -18 : 8, dy = s === 'b' ? 18 : s === 't' ? -8 : -6;
+      e.setAttribute('x', p.x + dx); e.setAttribute('y', p.y + dy); e.setAttribute('class', 'card'); e.textContent = t; svg.appendChild(e);
+    };
+    txt(a, c1, sDe); txt(b, c2, sHa);
+    if (etiqueta) {
+      const e = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      e.setAttribute('x', (a.x + b.x) / 2 - 30); e.setAttribute('y', (a.y + b.y) / 2 + 20);
+      e.setAttribute('style', 'font: italic 12px Segoe UI; fill: #607d8b'); e.textContent = etiqueta; svg.appendChild(e);
+    }
+  }
+  rel('roles', 'r', 'rol_permisos', 'l', { fd: 0.4 });
+  rel('permisos', 'l', 'rol_permisos', 'r');
+  rel('roles', 'b', 'usuarios', 't', { etiqueta: 'rol_codigo' });
+  rel('territorios', 'l', 'jjvv', 'r', { etiqueta: 'territorio_id' });
+  rel('jjvv', 'l', 'usuarios', 'r', { fh: 0.27, c2: 'N', etiqueta: 'jjvv_id (0..1)' });
+  rel('jjvv', 'b', 'beneficiarios', 't', { fd: 0.3, fh: 0.3, etiqueta: 'jjvv_id' });
+  rel('territorios', 'b', 'beneficiarios', 'r', { fh: 0.12, etiqueta: 'territorio_id' });
+  rel('usuarios', 'r', 'usuarios', 'r', { fd: 0.88, fh: 0.96, c1: '1', c2: 'N', etiqueta: '' });
+  rel('beneficiarios', 'l', 'bitacora_auditoria', 'r', { fd: 0.5, fh: 0.4, punteada: true });
+  rel('usuarios', 'b', 'bitacora_auditoria', 't', { fd: 0.3, fh: 0.3, punteada: true, etiqueta: 'email' });
+  // autorreferencia creado_por
+  const u = caja('usuarios');
+  const e = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+  e.setAttribute('x', u.x + u.w + 30); e.setAttribute('y', u.y + u.h * 0.93);
+  e.setAttribute('style', 'font: italic 12px Segoe UI; fill: #607d8b'); e.textContent = 'creado_por'; svg.appendChild(e);
+</script>
+</body>
+</html>

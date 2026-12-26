@@ -1,0 +1,140 @@
+{
+  "base": "https://san-joaquin-app.vercel.app",
+  "resultados": [
+    {
+      "id": "SMK-01",
+      "modulo": "Infraestructura",
+      "descripcion": "Health check de API y BD cloud",
+      "esperado": "HTTP 200, db=ok",
+      "obtenido": "HTTP 200, db=ok (1233 ms)",
+      "estado": "APROBADO",
+      "fecha": "2026-12-08T21:51:49.152Z"
+    },
+    {
+      "id": "SEG-01",
+      "modulo": "M1 Autenticación",
+      "descripcion": "Intento de autoregistro",
+      "esperado": "HTTP 403 AUTOREGISTRO_DESHABILITADO",
+      "obtenido": "HTTP 403 AUTOREGISTRO_DESHABILITADO",
+      "estado": "APROBADO",
+      "fecha": "2026-12-08T21:51:49.467Z"
+    },
+    {
+      "id": "SEG-02",
+      "modulo": "M1 Autenticación",
+      "descripcion": "Acceso a datos sin token",
+      "esperado": "HTTP 401",
+      "obtenido": "HTTP 401 NO_AUTENTICADO",
+      "estado": "APROBADO",
+      "fecha": "2026-12-08T21:51:49.658Z"
+    },
+    {
+      "id": "SEG-03",
+      "modulo": "M1 Autenticación",
+      "descripcion": "Token JWT falsificado (firma inválida)",
+      "esperado": "HTTP 401 TOKEN_INVALIDO",
+      "obtenido": "HTTP 401 TOKEN_INVALIDO",
+      "estado": "APROBADO",
+      "fecha": "2026-12-08T21:51:49.863Z"
+    },
+    {
+      "id": "SEG-04",
+      "modulo": "M1 Autenticación",
+      "descripcion": "Login con credenciales inexistentes",
+      "esperado": "HTTP 401 mensaje genérico",
+      "obtenido": "HTTP 401 \"Correo o contraseña incorrectos\"",
+      "estado": "APROBADO",
+      "fecha": "2026-12-08T21:51:50.420Z"
+    },
+    {
+      "id": "SEG-05",
+      "modulo": "Seguridad HTTP",
+      "descripcion": "Cabeceras de seguridad (helmet)",
+      "esperado": "HSTS, nosniff, frame-options presentes",
+      "obtenido": "Todas presentes",
+      "estado": "APROBADO",
+      "fecha": "2026-12-08T21:51:50.730Z"
+    },
+    {
+      "id": "SEG-06",
+      "modulo": "Seguridad HTTP",
+      "descripcion": "CORS rechaza origen no autorizado",
+      "esperado": "Sin Access-Control-Allow-Origin",
+      "obtenido": "Sin cabecera ACAO",
+      "estado": "APROBADO",
+      "fecha": "2026-12-08T21:51:51.041Z"
+    },
+    {
+      "id": "SEG-07",
+      "modulo": "Seguridad HTTP",
+      "descripcion": "CORS permite el frontend oficial",
+      "esperado": "ACAO = origen del frontend",
+      "obtenido": "ACAO=https://san-joaquin-app.vercel.app",
+      "estado": "APROBADO",
+      "fecha": "2026-12-08T21:51:51.357Z"
+    },
+    {
+      "id": "SEG-08",
+      "modulo": "Seguridad HTTP",
+      "descripcion": "JSON malformado",
+      "esperado": "HTTP 400 JSON_INVALIDO sin stack trace",
+      "obtenido": "HTTP 400 JSON_INVALIDO",
+      "estado": "APROBADO",
+      "fecha": "2026-12-08T21:51:51.551Z"
+    },
+    {
+      "id": "FUN-01",
+      "modulo": "M1 Autenticación",
+      "descripcion": "Login de administrador",
+      "esperado": "HTTP 200 con JWT",
+      "obtenido": "JWT recibido, rol SUPER_ADMIN",
+      "estado": "APROBADO",
+      "fecha": "2026-12-08T21:51:52.400Z"
+    },
+    {
+      "id": "FUN-02",
+      "modulo": "M4 Dashboard",
+      "descripcion": "Resumen por 7 territorios y 3 tramos",
+      "esperado": "7 territorios, tramos 0-3/4-7/8-10",
+      "obtenido": "HTTP 200, 7 territorios, tramos 0-3,4-7,8-10,FUERA_RANGO (1155 ms)",
+      "estado": "APROBADO",
+      "fecha": "2026-12-08T21:51:53.557Z"
+    },
+    {
+      "id": "SEG-09",
+      "modulo": "M2 Registro",
+      "descripcion": "Inyección SQL en búsqueda",
+      "esperado": "HTTP 200 sin error, consulta parametrizada",
+      "obtenido": "HTTP 200, 0 resultados",
+      "estado": "APROBADO",
+      "fecha": "2026-12-08T21:51:53.995Z"
+    },
+    {
+      "id": "FUN-03",
+      "modulo": "M4 Auditoría",
+      "descripcion": "Integridad de la cadena de hash de la bitácora",
+      "esperado": "integra=true",
+      "obtenido": "HTTP 200, integra=true, 17 eventos",
+      "estado": "APROBADO",
+      "fecha": "2026-12-08T21:51:54.554Z"
+    },
+    {
+      "id": "SEG-10",
+      "modulo": "M1 RBAC",
+      "descripcion": "Representante JJVV intenta ver dashboard municipal",
+      "esperado": "HTTP 403 SIN_PERMISO",
+      "obtenido": "HTTP 403 SIN_PERMISO",
+      "estado": "APROBADO",
+      "fecha": "2026-12-08T21:51:55.737Z"
+    },
+    {
+      "id": "SEG-11",
+      "modulo": "M1 RBAC",
+      "descripcion": "Representante JJVV intenta crear usuarios",
+      "esperado": "HTTP 403 SIN_PERMISO",
+      "obtenido": "HTTP 403 SIN_PERMISO",
+      "estado": "APROBADO",
+      "fecha": "2026-12-08T21:51:56.052Z"
+    }
+  ]
+}

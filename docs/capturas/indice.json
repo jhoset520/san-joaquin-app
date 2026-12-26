@@ -1,0 +1,126 @@
+[
+  {
+    "archivo": "01-login.png",
+    "titulo": "Inicio de sesión institucional"
+  },
+  {
+    "archivo": "02-sin-autoregistro.png",
+    "titulo": "Aviso de inexistencia de autoregistro"
+  },
+  {
+    "archivo": "03-login-error.png",
+    "titulo": "Credenciales incorrectas (mensaje genérico)"
+  },
+  {
+    "archivo": "04-cambio-clave-politica.png",
+    "titulo": "Cambio obligatorio de clave: política en tiempo real"
+  },
+  {
+    "archivo": "05-jjvv-panel.png",
+    "titulo": "Panel del Representante JJVV"
+  },
+  {
+    "archivo": "06-validaciones.png",
+    "titulo": "Validación en línea (RUT y rango de edad)"
+  },
+  {
+    "archivo": "07-inscripcion-rut.png",
+    "titulo": "Inscripción con RUT nacional"
+  },
+  {
+    "archivo": "08-inscripcion-ipe.png",
+    "titulo": "Inscripción con IPE y tutor sin RUN"
+  },
+  {
+    "archivo": "09-duplicidad.png",
+    "titulo": "Duplicidad social: justificación y estado OBSERVADO"
+  },
+  {
+    "archivo": "10-busqueda.png",
+    "titulo": "Búsqueda en el padrón"
+  },
+  {
+    "archivo": "11-entrega-escaner.png",
+    "titulo": "Entrega: escaneo de cédula del tutor"
+  },
+  {
+    "archivo": "12-entrega-manual.png",
+    "titulo": "Entrega: validación manual de cédula"
+  },
+  {
+    "archivo": "13-entrega-subsidiaria.png",
+    "titulo": "Entrega: retiro subsidiario de la JJVV"
+  },
+  {
+    "archivo": "14-entrega-confirmada.png",
+    "titulo": "Confirmación de entrega registrada"
+  },
+  {
+    "archivo": "15-movil.png",
+    "titulo": "Uso en terreno desde el celular"
+  },
+  {
+    "archivo": "16-dashboard-kpi.png",
+    "titulo": "Monitor ejecutivo: indicadores en vivo"
+  },
+  {
+    "archivo": "17-dashboard-tramos-territorios.png",
+    "titulo": "Monitor: tramos de edad y 7 territorios"
+  },
+  {
+    "archivo": "18-dashboard-filtro.png",
+    "titulo": "Filtro por territorio"
+  },
+  {
+    "archivo": "19-bandeja-observados.png",
+    "titulo": "Bandeja de duplicados OBSERVADOS"
+  },
+  {
+    "archivo": "20-revision-observado.png",
+    "titulo": "Bandeja de observados: revisión del supervisor"
+  },
+  {
+    "archivo": "21-proyeccion.png",
+    "titulo": "Analítica predictiva para Mercado Público"
+  },
+  {
+    "archivo": "22-revertir.png",
+    "titulo": "Reversión auditada de una entrega"
+  },
+  {
+    "archivo": "23-auditoria.png",
+    "titulo": "Bitácora de auditoría y verificación de integridad"
+  },
+  {
+    "archivo": "24-auditoria-filtro.png",
+    "titulo": "Filtros de la bitácora"
+  },
+  {
+    "archivo": "25-reporte-contraloria.png",
+    "titulo": "Reporte exportado para Contraloría (CSV)"
+  },
+  {
+    "archivo": "26-compras.png",
+    "titulo": "Registro de compras de juguetes"
+  },
+  {
+    "archivo": "27-crear-usuario.png",
+    "titulo": "Creación de cuentas (sin autoregistro)"
+  },
+  {
+    "archivo": "28-clave-temporal.png",
+    "titulo": "Entrega de clave temporal (se muestra una sola vez)"
+  },
+  {
+    "archivo": "29-listado-usuarios.png",
+    "titulo": "Listado de cuentas: restablecer clave y activar/desactivar"
+  },
+  {
+    "archivo": "30-roles.png",
+    "titulo": "Roles extensibles: creación de un nuevo rol"
+  },
+  {
+    "archivo": "31-admin-pestanas.png",
+    "titulo": "Menú del Administrador Municipal"
+  }
+]
